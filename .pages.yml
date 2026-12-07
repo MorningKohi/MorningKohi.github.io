@@ -1,0 +1,16 @@
+media:
+  input: content/attachments
+  output: /attachments
+content:
+  - name: wiki
+    label: Wiki
+    type: collection
+    path: content
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        type: string
+      - name: body
+        type: code
+        options:
+          format: markdown
