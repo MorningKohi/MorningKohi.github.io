@@ -1,3 +1,6 @@
+settings:
+  content:
+    merge: true # keep frontmatter that has no field below, e.g. tags and description
 media:
   input: content/attachments
   output: /attachments
