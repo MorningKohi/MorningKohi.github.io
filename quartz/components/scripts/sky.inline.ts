@@ -11,10 +11,11 @@
 //   --dark-t   seconds the night sky has been showing (the stars and meteors start that far into their loops)
 //   --sky-k    0 = warm dawn, 1 = pale midday (the light sky colours are mixed with it)
 //   --sun-x, --sun-y   where the sun is, in pixels from the top left of the window
+//   --sun-k    0 = low and red, 1 = high and cream (the colour of the sun itself)
 //   --cloud-a, --cloud-b   how far the two cloud layers have drifted, in pixels
 
 const LAP = 600 // seconds for one trip of the sun round its ellipse
-const START = 0.05 // where on the lap the page starts: the sun is just coming up
+const START = 0.043 // where on the lap the page starts: the sun has just come up over the ridges
 const VISIBLE = 0.8 // the part of the lap above the horizon; the hidden part is crossed more quickly
 const CLOUDS = [260, 400] // seconds for a cloud layer to drift one window width
 
@@ -48,6 +49,7 @@ if (!w.__quartzSkyStarted) {
     const height = Math.max(0, Math.sin(angle))
     root.style.setProperty("--sun-x", `${x.toFixed(1)}px`)
     root.style.setProperty("--sun-y", `${y.toFixed(1)}px`)
+    root.style.setProperty("--sun-k", smooth(Math.min(1, height / 0.5)).toFixed(3))
     root.style.setProperty("--sky-k", smooth(Math.min(1, Math.max(0, (height - 0.2) / 0.7))).toFixed(3))
     if (!reduced()) {
       CLOUDS.forEach((seconds, i) => {
