@@ -12,6 +12,8 @@ import prefetchScript from "../../components/scripts/prefetch.inline"
 // @ts-ignore
 import jetScript from "../../components/scripts/jet.inline"
 // @ts-ignore
+import heliScript from "../../components/scripts/heli.inline"
+// @ts-ignore
 import mastScript from "../../components/scripts/mast.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
@@ -296,8 +298,9 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     )
   }
 
-  // The fly-by jet of this site (see quartz/components/scripts/jet.inline.ts)
+  // The fly-by jet (dark mode) and helicopter (light mode) of this site (see quartz/components/scripts/flyby.ts)
   componentResources.afterDOMLoaded.push(jetScript)
+  componentResources.afterDOMLoaded.push(heliScript)
   componentResources.afterDOMLoaded.push(mastScript)
 
   if (cfg.enableSPA) {
