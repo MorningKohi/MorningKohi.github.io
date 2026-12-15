@@ -361,8 +361,10 @@ function drawTwinkle(ctx: CanvasRenderingContext2D, x: number, y: number, k: num
 const TWINKLE_SECONDS = 1.15
 let flying = false // one aircraft at a time, whichever kind
 
+const themeNow = () => document.documentElement.getAttribute("saved-theme")
+
 function fly(ac: Aircraft, model: Tri[], forced?: Kind): boolean {
-  if (flying || !document.body) return false
+  if (flying || !document.body || themeNow() !== ac.theme) return false
   try {
     if (!document.createElement("canvas").getContext("2d")) return false
   } catch {
@@ -404,7 +406,8 @@ function fly(ac: Aircraft, model: Tri[], forced?: Kind): boolean {
     } else if (path.spark) {
       drawTwinkle(ctx, endAt[0], endAt[1], (elapsed - path.seconds) / TWINKLE_SECONDS)
     }
-    if (elapsed < total && canvas.isConnected) requestAnimationFrame(frame)
+    // the aircraft belongs to one theme: if the theme is switched mid-flight it vanishes at once
+    if (elapsed < total && canvas.isConnected && themeNow() === ac.theme) requestAnimationFrame(frame)
     else {
       canvas.remove()
       flying = false
@@ -414,7 +417,6 @@ function fly(ac: Aircraft, model: Tri[], forced?: Kind): boolean {
   return true
 }
 
-const themeNow = () => document.documentElement.getAttribute("saved-theme")
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // Starts an aircraft: it flies now and then, only in its own theme, and only while the page is visible

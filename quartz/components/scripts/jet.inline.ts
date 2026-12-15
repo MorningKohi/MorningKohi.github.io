@@ -183,7 +183,7 @@ const jet: Aircraft = {
     ["sweep", 0.4],
     ["weave", 0.2],
   ],
-  spark: 0.8,
+  spark: 1,
   heading: "velocity",
   bankGain: 1.5,
   bankMax: 1.05,
