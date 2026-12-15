@@ -9,6 +9,10 @@ import spaRouterScript from "../../components/scripts/spa.inline"
 import popoverScript from "../../components/scripts/popover.inline"
 // @ts-ignore
 import prefetchScript from "../../components/scripts/prefetch.inline"
+// @ts-ignore
+import jetScript from "../../components/scripts/jet.inline"
+// @ts-ignore
+import mastScript from "../../components/scripts/mast.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -291,6 +295,10 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         prefetchScript,
     )
   }
+
+  // The fly-by jet of this site (see quartz/components/scripts/jet.inline.ts)
+  componentResources.afterDOMLoaded.push(jetScript)
+  componentResources.afterDOMLoaded.push(mastScript)
 
   if (cfg.enableSPA) {
     componentResources.afterDOMLoaded.push(spaRouterScript)

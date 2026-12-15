@@ -1,3 +1,237 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Dark mode: a calm night sky with faint stars and low mountains.
+// Light mode keeps the plain theme background with two soft glows.
+body {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(187, 154, 247, 0.10), transparent),
+    radial-gradient(ellipse 50% 50% at 95% 100%, rgba(122, 162, 247, 0.08), transparent);
+  background-attachment: fixed;
+}
+
+:root[saved-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(187, 154, 247, 0.10), transparent),
+    linear-gradient(180deg, #1a1b26 0%, #1c1d30 65%, #25243f 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: -3; // stars and sky: the bottom layer
+  pointer-events: none;
+}
+
+:root[saved-theme="light"] body::before,
+:root[saved-theme="light"] body::after {
+  display: none;
+}
+
+// Stars come in three layers so they can twinkle out of step:
+//   A: many faint white stars   B: medium stars in soft colours   C: a few bright coloured stars
+// All three are oversized and turn together, slowly, around the middle of the page,
+// like the night sky turning with the Earth. One turn takes 20 minutes.
+body::before,
+#quartz-root::before,
+#quartz-root::after {
+  --sky-size: calc(100vmax + 50vmin);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: var(--sky-size);
+  height: var(--sky-size);
+  margin: calc(var(--sky-size) / -2) 0 0 calc(var(--sky-size) / -2);
+  z-index: -3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Ccircle cx='268' cy='187' r='0.50' fill='white' fill-opacity='0.57'/%3E%3Ccircle cx='245' cy='310' r='1.02' fill='white' fill-opacity='0.76'/%3E%3Ccircle cx='169' cy='131' r='0.78' fill='white' fill-opacity='0.87'/%3E%3Ccircle cx='228' cy='353' r='0.58' fill='white' fill-opacity='0.92'/%3E%3Ccircle cx='51' cy='131' r='0.73' fill='white' fill-opacity='0.88'/%3E%3Ccircle cx='333' cy='287' r='0.86' fill='white' fill-opacity='0.66'/%3E%3Ccircle cx='478' cy='7' r='0.68' fill='white' fill-opacity='0.64'/%3E%3Ccircle cx='428' cy='8' r='0.85' fill='white' fill-opacity='0.72'/%3E%3Ccircle cx='313' cy='58' r='1.03' fill='white' fill-opacity='0.82'/%3E%3Ccircle cx='192' cy='541' r='1.08' fill='white' fill-opacity='0.56'/%3E%3Ccircle cx='485' cy='570' r='0.93' fill='white' fill-opacity='0.68'/%3E%3Ccircle cx='480' cy='569' r='0.60' fill='white' fill-opacity='0.88'/%3E%3Ccircle cx='480' cy='259' r='1.10' fill='white' fill-opacity='0.66'/%3E%3Ccircle cx='14' cy='571' r='0.87' fill='white' fill-opacity='0.92'/%3E%3Ccircle cx='525' cy='1' r='0.71' fill='white' fill-opacity='0.85'/%3E%3Ccircle cx='330' cy='408' r='1.07' fill='white' fill-opacity='0.78'/%3E%3Ccircle cx='260' cy='557' r='1.01' fill='white' fill-opacity='1.00'/%3E%3Ccircle cx='487' cy='305' r='0.76' fill='white' fill-opacity='0.65'/%3E%3Ccircle cx='31' cy='496' r='0.53' fill='white' fill-opacity='0.60'/%3E%3Ccircle cx='331' cy='226' r='0.71' fill='white' fill-opacity='0.76'/%3E%3Ccircle cx='227' cy='105' r='0.56' fill='white' fill-opacity='0.81'/%3E%3Ccircle cx='555' cy='59' r='0.83' fill='white' fill-opacity='0.99'/%3E%3Ccircle cx='465' cy='339' r='1.10' fill='white' fill-opacity='0.72'/%3E%3Ccircle cx='388' cy='301' r='1.02' fill='white' fill-opacity='0.69'/%3E%3Ccircle cx='154' cy='577' r='0.82' fill='white' fill-opacity='0.81'/%3E%3Ccircle cx='88' cy='96' r='1.05' fill='white' fill-opacity='0.98'/%3E%3Ccircle cx='173' cy='496' r='0.91' fill='white' fill-opacity='0.71'/%3E%3Ccircle cx='290' cy='305' r='1.03' fill='white' fill-opacity='0.65'/%3E%3Ccircle cx='479' cy='524' r='0.56' fill='white' fill-opacity='0.67'/%3E%3Ccircle cx='204' cy='517' r='0.95' fill='white' fill-opacity='0.75'/%3E%3Ccircle cx='12' cy='20' r='0.50' fill='white' fill-opacity='0.80'/%3E%3Ccircle cx='485' cy='190' r='0.68' fill='white' fill-opacity='0.84'/%3E%3Ccircle cx='296' cy='454' r='1.09' fill='white' fill-opacity='0.63'/%3E%3Ccircle cx='297' cy='146' r='0.89' fill='white' fill-opacity='0.67'/%3E%3Ccircle cx='374' cy='275' r='0.80' fill='white' fill-opacity='0.69'/%3E%3Ccircle cx='306' cy='71' r='0.79' fill='white' fill-opacity='0.83'/%3E%3Ccircle cx='298' cy='336' r='0.99' fill='white' fill-opacity='0.65'/%3E%3Ccircle cx='224' cy='63' r='0.96' fill='white' fill-opacity='0.81'/%3E%3Ccircle cx='118' cy='307' r='0.73' fill='white' fill-opacity='0.96'/%3E%3Ccircle cx='98' cy='503' r='0.74' fill='white' fill-opacity='0.93'/%3E%3Ccircle cx='144' cy='169' r='0.94' fill='white' fill-opacity='0.66'/%3E%3Ccircle cx='551' cy='415' r='0.69' fill='white' fill-opacity='0.80'/%3E%3Ccircle cx='308' cy='266' r='0.75' fill='white' fill-opacity='0.88'/%3E%3Ccircle cx='471' cy='469' r='0.51' fill='white' fill-opacity='0.56'/%3E%3Ccircle cx='292' cy='369' r='0.97' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='585' cy='539' r='1.01' fill='white' fill-opacity='0.66'/%3E%3Ccircle cx='221' cy='285' r='0.60' fill='white' fill-opacity='1.00'/%3E%3Ccircle cx='282' cy='110' r='0.95' fill='white' fill-opacity='0.80'/%3E%3Ccircle cx='596' cy='189' r='0.86' fill='white' fill-opacity='0.59'/%3E%3Ccircle cx='576' cy='500' r='0.78' fill='white' fill-opacity='0.58'/%3E%3Ccircle cx='435' cy='515' r='0.85' fill='white' fill-opacity='0.77'/%3E%3Ccircle cx='109' cy='547' r='0.72' fill='white' fill-opacity='0.85'/%3E%3Ccircle cx='333' cy='206' r='0.58' fill='white' fill-opacity='0.84'/%3E%3Ccircle cx='16' cy='337' r='1.00' fill='white' fill-opacity='0.94'/%3E%3Ccircle cx='463' cy='95' r='0.98' fill='white' fill-opacity='0.64'/%3E%3Ccircle cx='465' cy='58' r='0.95' fill='white' fill-opacity='0.87'/%3E%3Ccircle cx='227' cy='207' r='1.01' fill='white' fill-opacity='0.78'/%3E%3Ccircle cx='50' cy='315' r='0.62' fill='white' fill-opacity='0.91'/%3E%3Ccircle cx='319' cy='572' r='1.09' fill='white' fill-opacity='0.95'/%3E%3Ccircle cx='544' cy='284' r='0.72' fill='white' fill-opacity='0.85'/%3E%3Ccircle cx='502' cy='86' r='0.92' fill='white' fill-opacity='0.94'/%3E%3Ccircle cx='196' cy='594' r='0.51' fill='white' fill-opacity='0.86'/%3E%3Ccircle cx='468' cy='4' r='1.06' fill='white' fill-opacity='0.55'/%3E%3Ccircle cx='0' cy='307' r='0.80' fill='white' fill-opacity='0.82'/%3E%3Ccircle cx='292' cy='155' r='0.80' fill='white' fill-opacity='0.64'/%3E%3Ccircle cx='69' cy='24' r='0.98' fill='white' fill-opacity='0.95'/%3E%3Ccircle cx='555' cy='211' r='0.74' fill='white' fill-opacity='0.71'/%3E%3Ccircle cx='166' cy='284' r='1.04' fill='white' fill-opacity='0.74'/%3E%3Ccircle cx='577' cy='368' r='0.67' fill='white' fill-opacity='0.61'/%3E%3Ccircle cx='374' cy='388' r='0.83' fill='white' fill-opacity='0.60'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+  animation: twinkle-a 9s ease-in-out infinite alternate, sky-turn 1200s linear infinite;
+}
+
+#quartz-root::before {
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Ccircle cx='112' cy='99' r='0.98' fill='%23ffcb9a' fill-opacity='0.86'/%3E%3Ccircle cx='451' cy='342' r='0.91' fill='%23fff3d8' fill-opacity='0.98'/%3E%3Ccircle cx='662' cy='781' r='0.97' fill='%23ffcb9a' fill-opacity='0.81'/%3E%3Ccircle cx='372' cy='884' r='0.97' fill='%23fff3d8' fill-opacity='0.88'/%3E%3Ccircle cx='254' cy='328' r='1.30' fill='%23ff9f84' fill-opacity='0.83'/%3E%3Ccircle cx='447' cy='456' r='1.25' fill='%23fff3d8' fill-opacity='0.68'/%3E%3Ccircle cx='709' cy='84' r='1.13' fill='%23b8cdff' fill-opacity='0.83'/%3E%3Ccircle cx='516' cy='701' r='1.34' fill='%23b8cdff' fill-opacity='0.76'/%3E%3Ccircle cx='113' cy='116' r='1.47' fill='%23b8cdff' fill-opacity='0.77'/%3E%3Ccircle cx='376' cy='422' r='1.39' fill='%23fff3d8' fill-opacity='0.88'/%3E%3Ccircle cx='65' cy='291' r='1.41' fill='%23ffcb9a' fill-opacity='0.66'/%3E%3Ccircle cx='65' cy='775' r='1.06' fill='%23f4f7ff' fill-opacity='0.91'/%3E%3Ccircle cx='395' cy='588' r='1.13' fill='%23f4f7ff' fill-opacity='0.97'/%3E%3Ccircle cx='61' cy='308' r='1.14' fill='%23b8cdff' fill-opacity='0.58'/%3E%3Ccircle cx='247' cy='378' r='1.31' fill='%23fff3d8' fill-opacity='0.93'/%3E%3Ccircle cx='334' cy='704' r='1.29' fill='%23ff9f84' fill-opacity='0.89'/%3E%3Ccircle cx='148' cy='15' r='0.97' fill='%23f4f7ff' fill-opacity='0.55'/%3E%3Ccircle cx='839' cy='604' r='0.96' fill='%23fff3d8' fill-opacity='0.68'/%3E%3Ccircle cx='12' cy='889' r='1.28' fill='%23f4f7ff' fill-opacity='0.90'/%3E%3Ccircle cx='707' cy='723' r='1.37' fill='%23b8cdff' fill-opacity='0.67'/%3E%3Ccircle cx='587' cy='67' r='1.44' fill='%23f4f7ff' fill-opacity='0.95'/%3E%3Ccircle cx='407' cy='791' r='0.93' fill='%23ffcb9a' fill-opacity='0.97'/%3E%3Ccircle cx='192' cy='721' r='1.27' fill='%23f4f7ff' fill-opacity='0.74'/%3E%3Ccircle cx='662' cy='886' r='1.32' fill='%23f4f7ff' fill-opacity='0.72'/%3E%3C/svg%3E");
+  background-size: 900px 900px;
+  animation: twinkle-b 4.3s linear infinite, sky-turn 1200s linear infinite;
+}
+
+#quartz-root::after {
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1300' height='1300'%3E%3Ccircle cx='1164' cy='324' r='1.57' fill='%23ffcb9a' fill-opacity='0.97'/%3E%3Ccircle cx='1268' cy='118' r='1.46' fill='%23b8cdff' fill-opacity='0.74'/%3E%3Ccircle cx='184' cy='950' r='1.47' fill='%23b8cdff' fill-opacity='0.74'/%3E%3Ccircle cx='1010' cy='992' r='1.83' fill='%23ff9f84' fill-opacity='0.67'/%3E%3Ccircle cx='333' cy='37' r='1.79' fill='%23fff3d8' fill-opacity='0.96'/%3E%3Ccircle cx='189' cy='222' r='1.86' fill='%23fff3d8' fill-opacity='0.71'/%3E%3Ccircle cx='836' cy='822' r='1.74' fill='%23ffcb9a' fill-opacity='0.98'/%3E%3Ccircle cx='544' cy='420' r='1.41' fill='%23f4f7ff' fill-opacity='0.72'/%3E%3Ccircle cx='167' cy='614' r='1.64' fill='%23ffcb9a' fill-opacity='0.73'/%3E%3C/svg%3E");
+  background-size: 1300px 1300px;
+  animation: twinkle-c 6.1s linear infinite, sky-turn 1200s linear infinite;
+}
+
+:root[saved-theme="light"] #quartz-root::before,
+:root[saved-theme="light"] #quartz-root::after {
+  display: none;
+}
+
+// Mountains: dark and low so they stay behind the text
+body::after {
+  bottom: 0;
+  z-index: -2; // above the stars, below the jet (canvas at -1) and the text
+  height: 22vh;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,100 0,66.0 25,71.2 50,63.2 75,58.6 100,59.3 125,56.8 150,55.8 175,59.2 200,58.3 225,53.5 250,48.9 275,41.8 300,37.2 325,30.1 350,31.7 375,38.2 400,44.5 425,46.4 450,55.7 475,56.5 500,59.9 525,58.6 550,53.9 575,58.5 600,65.0 625,67.5 650,70.2 675,69.9 700,68.9 725,62.3 750,50.6 775,43.1 800,41.8 825,36.7 850,36.6 875,40.2 900,43.4 925,43.1 950,46.7 975,42.5 1000,43.1 1000,100' fill='%23202339'/%3E%3Cpolygon points='0,100 0,72.2 20,67.9 40,69.0 60,69.6 80,67.3 100,63.8 120,59.0 140,59.6 160,52.7 180,53.8 200,55.0 220,59.8 240,65.6 260,68.1 280,70.4 300,75.0 320,76.1 340,76.9 360,76.7 380,75.3 400,75.8 420,76.5 440,75.5 460,80.9 480,80.1 500,83.4 520,82.0 540,80.1 560,76.0 580,71.3 600,67.3 620,64.1 640,57.7 660,57.7 680,55.3 700,58.7 720,59.8 740,62.1 760,64.4 780,67.6 800,68.2 820,63.6 840,67.2 860,63.5 880,66.9 900,68.3 920,71.8 940,81.1 960,80.8 980,85.7 1000,84.0 1000,100' fill='%231b1d30'/%3E%3Cpolygon points='0,100 0,77.4 15,77.4 30,75.9 45,79.5 60,80.7 75,82.7 90,85.0 105,87.5 120,89.2 135,89.5 150,90.0 165,91.8 180,91.5 195,91.0 210,92.6 225,90.5 240,91.5 255,90.0 270,90.4 285,88.9 300,91.4 315,89.6 330,90.6 345,92.7 360,90.0 375,90.8 390,88.0 405,89.6 420,86.7 435,85.4 450,80.0 465,81.0 480,76.8 495,78.4 510,76.5 525,77.2 540,76.6 555,77.7 570,79.2 585,82.1 600,81.7 615,85.4 630,85.9 645,86.4 660,85.7 675,84.0 690,84.2 705,87.1 720,84.7 735,87.5 750,89.4 765,87.9 780,92.5 795,94.2 810,96.1 825,97.0 840,96.8 855,95.4 870,93.9 885,94.0 900,92.6 915,88.7 930,85.9 945,84.5 960,84.5 975,82.3 990,80.9 1000,100' fill='%2316161e'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@keyframes sky-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle-a {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+// B and C use uneven steps so the shimmer never looks like a regular pulse
+@keyframes twinkle-b {
+  0%   { opacity: 1; }
+  14%  { opacity: 0.45; }
+  27%  { opacity: 0.9; }
+  41%  { opacity: 0.35; }
+  58%  { opacity: 1; }
+  73%  { opacity: 0.6; }
+  86%  { opacity: 0.95; }
+  100% { opacity: 1; }
+}
+
+@keyframes twinkle-c {
+  0%   { opacity: 0.9; }
+  10%  { opacity: 0.3; }
+  19%  { opacity: 1; }
+  38%  { opacity: 0.55; }
+  47%  { opacity: 0.2; }
+  60%  { opacity: 0.95; }
+  79%  { opacity: 0.5; }
+  100% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  #quartz-root::before,
+  #quartz-root::after { animation: none; }
+}
+
+// Shooting stars (dark mode only). Each of the two streaks runs its own slow
+// loop and crosses the sky three times per loop, mostly out of sync.
+:root::before,
+:root::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95));
+  box-shadow: 0 0 8px rgba(187, 154, 247, 0.6);
+  opacity: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+:root::before { animation: meteor-a 19s linear infinite; }
+:root::after { animation: meteor-b 27s linear infinite 6s; }
+
+:root[saved-theme="light"]::before,
+:root[saved-theme="light"]::after {
+  display: none;
+}
+
+@keyframes meteor-a {
+  0%, 100% { opacity: 0; }
+  5%  { opacity: 0; transform: translate(14vw, -4vh) rotate(28deg) translateX(0); }
+  6%  { opacity: 1; }
+  9%  { opacity: 0; transform: translate(14vw, -4vh) rotate(28deg) translateX(560px); }
+  41% { opacity: 0; transform: translate(58vw, -4vh) rotate(36deg) translateX(0); }
+  42% { opacity: 1; }
+  45% { opacity: 0; transform: translate(58vw, -4vh) rotate(36deg) translateX(520px); }
+  77% { opacity: 0; transform: translate(92vw, 8vh) rotate(150deg) translateX(0); }
+  78% { opacity: 1; }
+  81% { opacity: 0; transform: translate(92vw, 8vh) rotate(150deg) translateX(540px); }
+}
+
+@keyframes meteor-b {
+  0%, 100% { opacity: 0; }
+  12% { opacity: 0; transform: translate(34vw, -4vh) rotate(32deg) translateX(0); }
+  13% { opacity: 1; }
+  16% { opacity: 0; transform: translate(34vw, -4vh) rotate(32deg) translateX(500px); }
+  48% { opacity: 0; transform: translate(76vw, 2vh) rotate(146deg) translateX(0); }
+  49% { opacity: 1; }
+  52% { opacity: 0; transform: translate(76vw, 2vh) rotate(146deg) translateX(580px); }
+  84% { opacity: 0; transform: translate(4vw, 14vh) rotate(24deg) translateX(0); }
+  85% { opacity: 1; }
+  88% { opacity: 0; transform: translate(4vw, 14vh) rotate(24deg) translateX(480px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root::before,
+  :root::after { display: none; }
+}
+
+
+// The Saab Gripen that flies by now and then is a small 3D model drawn on a canvas by
+// quartz/components/scripts/jet.inline.ts, so it needs no CSS. The canvas sits at z-index -1: in front
+// of the stars, mountains and mast, behind the text.
+
+// A small radio mast on the highest peak of the visible mountains on the left.
+// The mast is added by quartz/components/scripts/mast.inline.ts. Its foot is at x = 16%, y = 52.7%
+// of the mountain layer (22vh high), so it stays on the peak at any window size.
+#radio-mast {
+  position: fixed;
+  left: 16vw;
+  bottom: calc(22vh * 0.473 - 1px);
+  width: 9px;
+  height: 30px;
+  margin-left: -4.5px;
+  color: #50567c;
+  z-index: -2; // above the mountains, below the jet
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+  }
+
+  // The beacon: a short red flash about every 2.4 seconds, like an aviation warning light
+  i {
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    width: 3px;
+    height: 3px;
+    margin-left: -1.5px;
+    border-radius: 50%;
+    background: #ff4040;
+    box-shadow: 0 0 5px 2px rgba(255, 64, 64, 0.75);
+    animation: mast-blink 2.4s linear infinite;
+  }
+}
+
+:root[saved-theme="light"] #radio-mast {
+  display: none;
+}
+
+@keyframes mast-blink {
+  0%, 15% { opacity: 1; }
+  19%, 100% { opacity: 0.08; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #radio-mast i { animation: none; opacity: 0.7; }
+}
