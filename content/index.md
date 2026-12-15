@@ -1,5 +1,5 @@
 ---
-title: My wiki
+title: Morning Kohi
 ---
 
 Notes on school subjects and personal interests that I write to teach myself.
