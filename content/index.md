@@ -1,5 +1,5 @@
 ---
-title: Cogni Kohi
+title: My personal wiki
 ---
 
 Notes on school subjects and personal interests that I write to teach myself.

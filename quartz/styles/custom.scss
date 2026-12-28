@@ -444,93 +444,28 @@ body::after {
 
 // ---------------------------------------------------------------- the steampunk airship
 // Far in the distance, in both themes: above the sky, sun and clouds (z-index -3, and later in the page
-// than they are), behind the ridges and mast (-2), the aircraft (-1) and the text. It is added and moved by
-// quartz/components/scripts/airship.inline.ts.
+// than they are), behind the ridges and mast (-2), the aircraft (-1) and the text. It is a small 3D canvas
+// drawn and moved by quartz/components/scripts/airship.inline.ts; the ship is 1/1.8 of its width.
 #kohi-airship {
-  --env: #4a4263;
-  --env2: #3a3450;
-  --brass: #b08a52;
-  --wood: #5a3f3a;
-  --line: #9c90b4;
-  --glow: #ffc870;
-  --steam: #b9b4d0;
   position: fixed;
   left: 0;
-  top: calc(70vh - 36px);
-  width: 120px;
-  height: 72px;
+  top: calc(70vh - 52px);
+  width: 252px;
+  height: 105px;
   z-index: -3;
-  opacity: calc(0.85 * var(--clear, 1)); // --clear drops while it is behind text
+  opacity: calc(0.92 * var(--clear, 1)); // --clear drops while it is behind text
   pointer-events: none;
   will-change: transform;
-
-  svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  // flying the other way: mirror the ship, but not the cup on its side
-  &.leftward svg { transform: scaleX(-1); }
-  &.leftward .cup { transform: translateX(456px) scaleX(-1); }
-
-  .prop { transform-origin: 110px 186px; animation: airship-prop 0.5s linear infinite; }
-  .cog { transform-origin: 200px 200px; animation: airship-cog 6s linear infinite; }
-  .pennant { transform-origin: 215px 12px; animation: airship-pennant 2.6s ease-in-out infinite alternate; }
-  .halo { animation: airship-lantern 3.4s ease-in-out infinite alternate; }
-
-  .puff {
-    opacity: 0;
-    transform-origin: 152px 136px;
-    animation: airship-puff 6s linear infinite;
-
-    &:nth-child(2) { animation-delay: -1.5s; }
-    &:nth-child(3) { animation-delay: -3s; }
-    &:nth-child(4) { animation-delay: -4.5s; }
-  }
 }
 
 :root[saved-theme="light"] #kohi-airship {
-  --env: #b98a6a;
-  --env2: #9d6f55;
-  --brass: #8a6228;
-  --wood: #6e4434;
-  --line: #54382c;
-  --glow: #fff0b8;
-  --steam: #fff4ec;
-  opacity: calc(0.8 * var(--clear, 1));
+  opacity: calc(0.88 * var(--clear, 1));
 }
 
 @media (max-width: 800px) {
   #kohi-airship {
-    width: 84px;
-    height: 50px;
+    top: calc(70vh - 37px);
+    width: 176px;
+    height: 74px;
   }
-}
-
-@keyframes airship-prop {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.15); }
-}
-
-@keyframes airship-cog { to { transform: rotate(360deg); } }
-
-@keyframes airship-pennant {
-  from { transform: skewY(-6deg); }
-  to { transform: skewY(6deg); }
-}
-
-@keyframes airship-lantern {
-  from { opacity: 0.14; }
-  to { opacity: 0.34; }
-}
-
-@keyframes airship-puff {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
-  12% { opacity: 0.55; }
-  100% { opacity: 0; transform: translate(-115px, 24px) scale(1.8); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #kohi-airship * { animation: none !important; }
 }

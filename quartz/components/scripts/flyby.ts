@@ -271,7 +271,7 @@ export function pose(path: Path, p: number) {
 export function drawAircraft(
   ctx: CanvasRenderingContext2D,
   cam: Cam,
-  ac: Aircraft,
+  ac: Pick<Aircraft, "shade" | "extras">, // airship.inline.ts draws with this too
   model: Tri[],
   P: V3,
   F0: V3,
