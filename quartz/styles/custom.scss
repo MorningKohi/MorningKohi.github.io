@@ -460,7 +460,7 @@ body::after {
   width: 120px;
   height: 72px;
   z-index: -3;
-  opacity: 0.85;
+  opacity: calc(0.85 * var(--clear, 1)); // --clear drops while it is behind text
   pointer-events: none;
   will-change: transform;
 
@@ -498,7 +498,7 @@ body::after {
   --line: #54382c;
   --glow: #fff0b8;
   --steam: #fff4ec;
-  opacity: 0.8;
+  opacity: calc(0.8 * var(--clear, 1));
 }
 
 @media (max-width: 800px) {

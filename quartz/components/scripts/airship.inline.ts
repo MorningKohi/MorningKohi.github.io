@@ -7,7 +7,7 @@
 
 const CROSSING = 180 // seconds for one crossing of the window
 const REST = 90 // seconds out of sight before it comes back the other way
-const HEAD_START = 20 // seconds into the first crossing when the page loads, so it soon shows
+const HEAD_START = 0 // when the page loads it is just out of sight, and flies in from the left edge
 
 const ART =
   '<svg viewBox="0 0 400 240" overflow="visible">' +
@@ -81,6 +81,14 @@ if (!page.__quartzAirshipStarted) {
     const travelled = u * span - width
     const x = leftward ? window.innerWidth - travelled - width : travelled
     const bob = still.matches ? 0 : 4 * Math.sin((t * Math.PI * 2) / 11)
+    // fade it back while it is behind the page's writing, so the words stay easy to read
+    const text = document.querySelector(".center article")?.getBoundingClientRect()
+    const top = ship.offsetTop + bob
+    let covered = 0
+    if (text && text.top < top + ship.offsetHeight && text.bottom > top) {
+      covered = Math.max(0, Math.min(x + width, text.right) - Math.max(x, text.left)) / width
+    }
+    ship.style.setProperty("--clear", (1 - 0.7 * covered).toFixed(3))
     ship.style.visibility = u <= 1 ? "visible" : "hidden"
     ship.style.transform = `translate3d(${x.toFixed(2)}px, ${bob.toFixed(2)}px, 0)`
     ship.classList.toggle("leftward", leftward)
