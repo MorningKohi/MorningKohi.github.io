@@ -110,7 +110,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: true
     options:
-      theme: Tokyo Night
+      theme: Things
       mode: both
   - source: "@quartz-community/explicit-publish"
     enabled: false

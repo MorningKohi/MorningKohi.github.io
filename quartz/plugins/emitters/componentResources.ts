@@ -17,6 +17,8 @@ import heliScript from "../../components/scripts/heli.inline"
 import skyScript from "../../components/scripts/sky.inline"
 // @ts-ignore
 import mastScript from "../../components/scripts/mast.inline"
+// @ts-ignore
+import airshipScript from "../../components/scripts/airship.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -305,6 +307,7 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   componentResources.afterDOMLoaded.push(heliScript)
   componentResources.afterDOMLoaded.push(skyScript)
   componentResources.afterDOMLoaded.push(mastScript)
+  componentResources.afterDOMLoaded.push(airshipScript)
 
   if (cfg.enableSPA) {
     componentResources.afterDOMLoaded.push(spaRouterScript)
