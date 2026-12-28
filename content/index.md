@@ -8,19 +8,15 @@ I have a background in electrical engineering with the focus on automation with 
 
 Ironically enough I am more interested in the low level engineering, the hands on domain specific engineering. I love electronics and my first time tinkering with it was probably around the age of 9-10 where I discovery the brushed DC motor + 9V battery combo. From there on I experimented with disassembling RC cars that I broke and so on. The reason I started on the systems engineering path is that it somewhat fits my personality more than it fits my initial interest for it. I am the kind of person that wants to know everything, which is impossible! But wanting this is what makes a system engineer a systems engineer! The curiosity part and talking to other engineers in other disciplines. Drawing lines between a problem and another and figuring out a solution. Hopefully I can figure out soon which of the two I want to main.
 
-Either way, now we've been introduced. Come in, look around and see what this terran is working on. This page is always changing, so stick around!
+Either way, now we've been introduced. Come in, look around and see what this Terran is working on. This page is always changing, so stick around!
 
 <hr>
 <p>
   Kind regards from planet Earth,<br><br>
   <strong>Andy</strong> 🌍<br>
   <em>Resident Terran and collector of broken RC cars</em><br>
-  📡 Transmissions welcome at <a href="mailto:you@example.com">you@example.com</a><br>
+  📡 Transmissions welcome at <a href="AndyPandy1911@proton.me">AndyPandy1911@proton.me</a><br>
   🔋 Please do not lick the 9 V battery
+
 </p>
-
-
-
-
-
 
