@@ -1,4 +1,4 @@
-I first got introduced to FPGA's a few years ago through.... I think it was from Instagram reels or YouTube since that's what I usually spend my time looking at on those platforms.
+I first got introduced to FPGA's a few years ago. I think It was from YouTube I believe. I get a lot of tech video recommendations from it so that's usually where I discover some things.
 
 So what's a FPGA?
 
